@@ -9,12 +9,19 @@ namespace StansAssets.Foundation.UIElements
     /// <summary>
     /// The LoadingSpinner control. let's you place buttons group with the labels or images
     /// </summary>
+#if UNITY_2023_2_OR_NEWER
+    [UxmlElement]
+    public sealed partial class LoadingSpinner : VisualElement
+#else
     public sealed class LoadingSpinner : VisualElement
+#endif
     {
+#if !UNITY_2023_2_OR_NEWER // Unity 6.6 removed UxmlFactory/UxmlTraits; [UxmlElement] replaces them from 2023.2
         [UsedImplicitly]
         internal new class UxmlFactory : UxmlFactory<LoadingSpinner, UxmlTraits> { }
 
         internal new class UxmlTraits : BindableElement.UxmlTraits { }
+#endif
 
         bool m_IsActive;
         int m_RotationAngle;

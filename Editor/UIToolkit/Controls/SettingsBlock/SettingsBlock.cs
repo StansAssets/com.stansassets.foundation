@@ -8,8 +8,14 @@ namespace StansAssets.Foundation.UIElements
     /// <summary>
     /// The layout control that created a block with bold settings title and 10px intended content.
     /// </summary>
+#if UNITY_2023_2_OR_NEWER
+    [UxmlElement]
+    public partial class SettingsBlock : BindableElement
+#else
     public class SettingsBlock : BindableElement
+#endif
     {
+#if !UNITY_2023_2_OR_NEWER // Unity 6.6 removed UxmlFactory/UxmlTraits; [UxmlElement] replaces them from 2023.2
         [UsedImplicitly]
         internal new class UxmlFactory : UxmlFactory<SettingsBlock, UxmlTraits> { }
 
@@ -23,6 +29,7 @@ namespace StansAssets.Foundation.UIElements
                 ((SettingsBlock)ve).Label = m_Label.GetValueFromBag(bag, cc);
             }
         }
+#endif
 
         /// <summary>
         /// Control Uss class name.
@@ -47,6 +54,9 @@ namespace StansAssets.Foundation.UIElements
         /// <summary>
         /// Block header label.
         /// </summary>
+#if UNITY_2023_2_OR_NEWER
+        [UxmlAttribute("label")]
+#endif
         public string Label
         {
             get => m_Label.text;

@@ -6,8 +6,14 @@ using UnityEngine.UIElements;
 
 namespace StansAssets.Foundation.UIElements
 {
+#if UNITY_2023_2_OR_NEWER
+    [UxmlElement]
+    public partial class Hyperlink : BindableElement
+#else
     public class Hyperlink : BindableElement
+#endif
     {
+#if !UNITY_2023_2_OR_NEWER // Unity 6.6 removed UxmlFactory/UxmlTraits; [UxmlElement] replaces them from 2023.2
         [UsedImplicitly]
         public new class UxmlFactory : UxmlFactory<Hyperlink, UxmlTraits> { }
 
@@ -21,6 +27,7 @@ namespace StansAssets.Foundation.UIElements
                 ((Hyperlink)ve).Link = m_Link.GetValueFromBag(bag, cc);
             }
         }
+#endif
 
         public const string USSClassName = "stansassets-hyperlink-block";
         public const string HeaderUssClassName = USSClassName + "__header";
@@ -31,6 +38,9 @@ namespace StansAssets.Foundation.UIElements
 
         public override VisualElement contentContainer => m_Container;
 
+#if UNITY_2023_2_OR_NEWER
+        [UxmlAttribute("link")]
+#endif
         public string Link
         {
             get => m_Link;
