@@ -9,8 +9,14 @@ namespace StansAssets.Foundation.UIElements
     /// The HelpBox component is a UI Toolkit analog for
     /// <see href="https://docs.unity3d.com/ScriptReference/EditorGUILayout.HelpBox.html">EditorGUILayout.HelpBox</see>.
     /// </summary>
+#if UNITY_2023_2_OR_NEWER
+    [UxmlElement]
+    public partial class HelpBox : BindableElement
+#else
     public class HelpBox : BindableElement
+#endif
     {
+#if !UNITY_2023_2_OR_NEWER // Unity 6.6 removed UxmlFactory/UxmlTraits; [UxmlElement] replaces them from 2023.2
         /// <exclude/>
         [UsedImplicitly]
         public new class UxmlFactory : UxmlFactory<HelpBox, UxmlTraits> { }
@@ -28,15 +34,22 @@ namespace StansAssets.Foundation.UIElements
                 ((HelpBox)ve).MessageType = m_Type.GetValueFromBag(bag, cc);
             }
         }
+#endif
 
         /// <summary>
         /// The message text.
         /// </summary>
+#if UNITY_2023_2_OR_NEWER
+        [UxmlAttribute("text")]
+#endif
         public string Text { get; set; }
         
         /// <summary>
         /// The type of message.
         /// </summary>
+#if UNITY_2023_2_OR_NEWER
+        [UxmlAttribute("type")]
+#endif
         public MessageType MessageType { get; set; }
 
         /// <summary>

@@ -10,14 +10,21 @@ namespace StansAssets.Foundation.UIElements
     /// The same feature as we use to have with IMGUI
     /// <see href="https://docs.unity3d.com/ScriptReference/EditorGUILayout.SelectableLabel.html"/>
     /// </summary>
+#if UNITY_2023_2_OR_NEWER
+    [UxmlElement]
+    public partial class SelectableLabel : Label
+#else
     public class SelectableLabel : Label
+#endif
     {
+#if !UNITY_2023_2_OR_NEWER // Unity 6.6 removed UxmlFactory/UxmlTraits; [UxmlElement] replaces them from 2023.2
         /// <exclude/>
         [UsedImplicitly]
         public new class UxmlFactory : UxmlFactory<SelectableLabel, UxmlTraits> { }
 
         /// <exclude/>
         public new class UxmlTraits : Label.UxmlTraits { }
+#endif
 
         /// <summary>
         /// The text associated with the element.

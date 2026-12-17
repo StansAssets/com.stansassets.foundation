@@ -15,8 +15,14 @@ namespace StansAssets.Foundation.UIElements
     /// First and last buttons are styled to have round corners.
     /// Component is made to replace IMGUI Toolbar: <see href="https://docs.unity3d.com/ScriptReference/GUILayout.Toolbar.html"/>
     /// </summary>
+#if UNITY_2023_2_OR_NEWER
+    [UxmlElement]
+    public sealed partial class ButtonStrip : VisualElement
+#else
     public sealed class ButtonStrip : VisualElement
+#endif
     {
+#if !UNITY_2023_2_OR_NEWER // Unity 6.6 removed UxmlFactory/UxmlTraits; [UxmlElement] replaces them from 2023.2
         /// <exclude/>
         [UsedImplicitly]
         public new class UxmlFactory : UxmlFactory<ButtonStrip, UxmlTraits> {}
@@ -25,6 +31,7 @@ namespace StansAssets.Foundation.UIElements
         /// <exclude/>
         /// </summary>
         public new class UxmlTraits : BindableElement.UxmlTraits { }
+#endif
 
         /// <summary>
         /// ButtonStrip control Uss class name
